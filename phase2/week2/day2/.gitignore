@@ -1,0 +1,77 @@
+# Environment and secret files
+.env
+.env.*
+*.env
+*.env.*
+!.env.example
+.envrc
+.direnv/
+.secrets/
+secrets/
+credentials/
+auth.json
+credentials.json
+credentials.*.json
+*.credentials.json
+n8n-credentials.json
+.netrc
+.git-credentials
+.npmrc
+.pypirc
+.aws/credentials
+.config/gh/hosts.yml
+api-key
+api-key.*
+api_key
+api_key.*
+api-keys.*
+api_keys.*
+apikey.*
+*.pem
+*.key
+*.p12
+*.pfx
+*.p8
+*.jks
+*.keystore
+*.der
+*.crt
+*.cer
+
+# Dependencies
+node_modules/
+
+# Logs
+*.log
+logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Temporary and backup files
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+*~
+
+# Operating system files
+.DS_Store
+
+# Local n8n state and data
+.n8n/
+n8n_data/
+n8n-data/
+data/n8n/
+
+# Local databases
+*.sqlite
+*.sqlite3
+*.db
+database.sqlite*
+
+# Editor-specific state and temporary files
+.idea/workspace.xml
+.vscode/*.log
+.vscode/.history/

@@ -1,0 +1,902 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#171719">
+    <meta
+      name="description"
+      content="EQ AI Code Reviewer — intelligent engineering quality for every pull request."
+    >
+    <title>EQ AI Code Reviewer — Configure Code Review</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body class="configuration-page">
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#configuration-view" data-action="back-to-configuration" aria-label="EQ AI Code Reviewer home">
+          <span class="eq-wordmark" aria-label="EQ">EQ</span>
+          <span class="brand-copy">
+            <span class="brand-name">EQ AI Code Reviewer</span>
+            <span class="brand-subtitle">Intelligent Engineering Quality</span>
+          </span>
+        </a>
+        <div class="header-note">
+          <span class="header-spark" aria-hidden="true">✦</span>
+          <span>Thoughtful reviews. Better software.</span>
+        </div>
+      </header>
+
+      <main id="application-main">
+      <section id="configuration-view" class="config-layout" tabindex="-1">
+        <section class="config-intro" aria-labelledby="hero-title">
+          <p class="eyebrow"><span></span> Intelligent engineering quality</p>
+          <h1 id="hero-title">Review Smarter.<br><span>Engineer Better.</span></h1>
+          <p class="intro-description">
+            Bring a sharper perspective to every pull request. Surface code quality
+            concerns, security risks, and architectural opportunities—with human
+            judgment at the heart of every review.
+          </p>
+
+          <div class="review-visual" role="img" aria-label="EQ AI-inspired orbit illustration">
+            <div class="visual-glow" aria-hidden="true"></div>
+            <div class="visual-topline">
+              <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="visual-label">ENGINEERING INSIGHT</span>
+              <span class="visual-index">EQ / AI</span>
+            </div>
+            <div class="orbit-stage" aria-hidden="true">
+              <div class="orbit orbit-one"></div>
+              <div class="orbit orbit-two"></div>
+              <div class="orbit orbit-three"></div>
+              <div class="core">
+                <span class="core-mark">EQ</span>
+                <span class="core-spark"></span>
+              </div>
+              <span class="orbit-node node-one"></span>
+              <span class="orbit-node node-two"></span>
+              <span class="orbit-node node-three"></span>
+              <span class="orbit-node node-four"></span>
+            </div>
+            <div class="insight-card">
+              <span class="insight-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M12 3.5 14.5 9.5 20.5 12 14.5 14.5 12 20.5 9.5 14.5 3.5 12 9.5 9.5 12 3.5Z" />
+                </svg>
+              </span>
+              <span class="insight-copy">
+                <span class="insight-title">A clearer view of your code</span>
+                <span class="insight-caption">Quality · Risk · Architecture</span>
+              </span>
+              <span class="insight-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="visual-bottomline">
+              <span>AI-POWERED PERSPECTIVE</span>
+              <span class="bottomline-dot"></span>
+              <span>HUMAN-LED DECISIONS</span>
+            </div>
+          </div>
+        </section>
+
+        <form class="review-form" id="review-form" aria-labelledby="form-title">
+          <div class="form-heading">
+            <div>
+              <p class="panel-kicker">PULL REQUEST REVIEW</p>
+              <h2 id="form-title">Configure your review</h2>
+              <p>Choose a repository and pull request to get started.</p>
+            </div>
+            <span class="step-badge" aria-hidden="true">01</span>
+          </div>
+
+          <div class="form-field repository-field">
+            <label for="repository-url">GitHub repository URL</label>
+            <div class="input-wrap">
+              <svg class="field-icon github-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.35 2.67 3.35 1.89.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.02.75 2.06v3.11c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+              </svg>
+              <input
+                id="repository-url"
+                name="repository"
+                type="url"
+                placeholder="https://github.com/owner/repository"
+                autocomplete="url"
+                aria-describedby="repository-help"
+                required
+              >
+            </div>
+            <span class="field-help" id="repository-help">Enter the HTTPS URL of a GitHub repository.</span>
+          </div>
+
+          <button
+            class="button button-secondary fetch-button"
+            id="fetch-prs-button"
+            type="button"
+            aria-describedby="fetch-status"
+          >
+            <svg class="fetch-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M16.4 8.3A6.5 6.5 0 0 0 5.2 4.7L3.5 6.4M3.5 6.4V2.8m0 3.6h3.6M3.6 11.7a6.5 6.5 0 0 0 11.2 3.6l1.7-1.7m0 0v3.6m0-3.6h-3.6" />
+            </svg>
+            <span id="fetch-button-label">Fetch Pull Requests</span>
+            <span class="fetch-spinner" aria-hidden="true" hidden></span>
+          </button>
+          <p class="fetch-status" id="fetch-status" role="status" aria-live="polite"></p>
+
+          <div class="form-field pull-request-field">
+            <label for="pull-request">Pull request</label>
+            <input
+              id="pull-request"
+              name="pullRequest"
+              type="search"
+              list="pull-request-options"
+              placeholder="Fetch pull requests to search"
+              autocomplete="off"
+              aria-describedby="pull-request-help"
+              disabled
+              required
+            >
+            <datalist id="pull-request-options"></datalist>
+            <span class="field-help" id="pull-request-help">Search by PR number or title.</span>
+          </div>
+
+          <section class="pr-metadata" aria-label="Selected pull request metadata">
+            <div class="metadata-heading">
+              <span>Selected pull request</span>
+              <span class="metadata-empty" id="selected-pr-state">Not selected</span>
+            </div>
+            <div class="metadata-grid">
+              <div><span>Author</span><strong id="pr-author">—</strong></div>
+              <div><span>Created</span><strong id="pr-created">—</strong></div>
+              <div><span>Draft status</span><strong id="pr-draft-status">—</strong></div>
+            </div>
+          </section>
+
+          <p class="form-message" role="status" aria-live="polite">
+            Validation and review error messages will appear here.
+          </p>
+
+          <div class="form-actions">
+            <button class="button button-primary" id="submit-review-button" type="submit" disabled>
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="m12 2 2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2L12 2Z" />
+                <path d="m19 2 .8 2.2L22 5l-2.2.8L19 8l-.8-2.2L16 5l2.2-.8L19 2Z" />
+              </svg>
+              Submit for AI Review
+            </button>
+            <button class="button button-reset" type="reset">Reset</button>
+          </div>
+          <div class="demo-preview-action">
+            <button class="demo-preview-button" id="demo-preview-button" type="button">View illustrative demo results</button>
+            <span class="demo-preview-note">Demonstration only · not actual AI review</span>
+          </div>
+        </form>
+      </section>
+
+        <section id="loading-view" class="loading-view" tabindex="-1" role="status" aria-live="polite" aria-atomic="true" hidden>
+          <article class="loading-state-preview" id="review-loading-state">
+            <div class="loading-state-orbit" aria-hidden="true"><i></i><span></span></div>
+            <div>
+              <p class="panel-kicker">AI ANALYSIS</p>
+              <h2>AI is analysing your pull request.</h2>
+              <div class="loading-review-context">
+                <p><strong>Repository</strong><span id="loading-repository"></span></p>
+                <p><strong>Pull request</strong><span id="loading-pull-request"></span></p>
+              </div>
+              <p id="loading-description">Reviewing changes may take some time. Please keep this page open.</p>
+            </div>
+            <span class="loading-indicator" aria-hidden="true"></span>
+          </article>
+          <article class="review-error-panel" id="review-error-panel" role="alert" hidden>
+            <p class="panel-kicker">REVIEW COULD NOT BE COMPLETED</p>
+            <h2>We couldn’t complete this review.</h2>
+            <p id="review-error-message"></p>
+            <div class="review-error-actions">
+              <button class="button button-primary" id="retry-review-button" type="button" data-action="retry-review">Retry</button>
+              <button class="button button-secondary" type="button" data-action="back-to-configuration">Back to Configuration</button>
+            </div>
+          </article>
+        </section>
+
+        <section id="results-view" class="results-view results-page" tabindex="-1" hidden>
+          <div class="results-main">
+        <nav class="results-toolbar" aria-label="Review navigation">
+          <button class="button button-secondary back-button" type="button" data-action="back-to-configuration">
+            <span aria-hidden="true">←</span> Back to Configuration
+          </button>
+          <button class="button button-primary new-review-button" type="button" data-action="start-new-review">
+            <span aria-hidden="true">＋</span> Start New Review
+          </button>
+        </nav>
+
+        <div class="demo-banner" role="note">
+          <span class="demo-banner-icon" aria-hidden="true">✦</span>
+          <div>
+            <strong>Illustrative Preview — Not Actual AI Review Results</strong>
+            <p>All scores, findings, metrics, and repository details below are demonstration data for visual verification only.</p>
+          </div>
+        </div>
+
+        <div class="demo-results" id="illustrative-preview" data-preview-only>
+        <section class="review-context" aria-labelledby="context-heading">
+          <div class="context-heading">
+            <div>
+              <p class="panel-kicker">REVIEW CONTEXT</p>
+              <h1 id="context-heading">AI Code Review Results</h1>
+            </div>
+            <span class="review-status"><i aria-hidden="true"></i> Illustrative review · complete</span>
+          </div>
+          <div class="context-grid">
+            <article class="context-card">
+              <span class="context-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path fill="currentColor" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.56.1.76-.24.76-.54v-2.08c-3.1.68-3.76-1.32-3.76-1.32-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 .1.35 2.67 3.35 1.89.1-.72.39-1.21.7-1.49-2.48-.28-5.09-1.24-5.09-5.52 0-1.22.44-2.21 1.15-2.99-.12-.28-.5-1.42.11-2.95 0 0 .94-.3 3.05 1.14a10.6 10.6 0 0 1 5.55 0c2.11-1.44 3.05-1.14 3.05-1.14.61 1.53.23 2.67.11 2.95.72.78 1.15 1.77 1.15 2.99 0 4.29-2.61 5.23-5.1 5.51.4.35.75 1.02.75 2.06v3.11c0 .3.2.65.77.54A11.1 11.1 0 0 0 12 .9Z"/>
+                </svg>
+              </span>
+              <span class="context-copy">
+                <small>Repository</small>
+                <strong>eq-ai/sample-service</strong>
+                <span class="repo-url">https://github.com/eq-ai/sample-service</span>
+              </span>
+            </article>
+            <article class="context-card">
+              <span class="context-icon pr-context-icon" aria-hidden="true">#</span>
+              <span class="context-copy">
+                <small>Pull request</small>
+                <strong>#184 · Add resilient API client and retry handling</strong>
+                <span>Author: Jordan Lee</span>
+              </span>
+            </article>
+          </div>
+        </section>
+
+          <section class="executive-summary result-surface" aria-labelledby="executive-heading">
+            <div class="score-hero">
+              <p class="panel-kicker">OVERALL QUALITY SCORE</p>
+              <div
+                class="score-gauge"
+                role="meter"
+                aria-label="Illustrative overall quality score"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="78"
+                aria-valuetext="78 out of 100, illustrative preview"
+                style="--score: 78"
+              >
+                <div class="score-gauge-inner">
+                  <strong>78</strong>
+                  <span>out of 100</span>
+                </div>
+              </div>
+              <p class="score-footnote">Illustrative holistic score · not derived from finding counts</p>
+            </div>
+
+            <div class="executive-copy">
+              <div class="verdict-heading">
+                <div>
+                  <p class="panel-kicker">ADVISORY REVIEW VERDICT</p>
+                  <h2 id="executive-heading" class="verdict verdict-needs-review">
+                    <span aria-hidden="true">!</span> Needs Review
+                  </h2>
+                </div>
+                <span class="assessed-count"><strong>12</strong> of 15 categories assessed</span>
+              </div>
+              <p class="verdict-guidance">
+                Potential concerns or insufficient evidence require further human investigation.
+                This advisory assessment does not make the final pull request decision.
+              </p>
+              <div class="executive-summary-text">
+                <h3>Executive summary</h3>
+                <p>
+                  In this illustrative change set, the API client has a clear structure and useful
+                  baseline tests. Review attention is recommended for retry bounds, endpoint
+                  validation, and error-path coverage before a human reviewer makes a decision.
+                </p>
+              </div>
+              <div class="key-opportunities">
+                <div>
+                  <h3><span aria-hidden="true">△</span> Key risks</h3>
+                  <ul>
+                    <li>Restrict externally supplied endpoint hosts.</li>
+                    <li>Bound retries and define safe retry conditions.</li>
+                  </ul>
+                </div>
+                <div>
+                  <h3><span aria-hidden="true">↗</span> Improvement opportunities</h3>
+                  <ul>
+                    <li>Expand negative and boundary-case tests.</li>
+                    <li>Make timeout and retry configuration explicit.</li>
+                  </ul>
+                </div>
+              </div>
+              <details class="verdict-guide">
+                <summary>How to interpret advisory verdicts</summary>
+                <div class="verdict-guide-options">
+                  <p class="verdict-no-issues"><strong>No Issues Identified</strong><span>No actionable issues were identified within the available reviewed changes.</span></p>
+                  <p class="verdict-needs-review"><strong>Needs Review</strong><span>Potential concerns or insufficient evidence require further human investigation.</span></p>
+                  <p class="verdict-rework"><strong>Rework Recommended</strong><span>Evidence-supported issues warrant corrective changes.</span></p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="statistics-section" aria-labelledby="statistics-heading">
+            <div class="section-heading">
+              <div>
+                <p class="panel-kicker">CHANGESET SNAPSHOT</p>
+                <h2 id="statistics-heading">Review statistics</h2>
+              </div>
+              <span class="section-note">Illustrative sample metrics</span>
+            </div>
+            <div class="statistics-grid">
+              <article class="stat-card">
+                <span class="stat-icon" aria-hidden="true">▧</span>
+                <div><p>Total files reviewed</p><strong>8</strong></div>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon stat-positive" aria-hidden="true">＋</span>
+                <div><p>Lines added</p><strong>214</strong></div>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon stat-neutral" aria-hidden="true">−</span>
+                <div><p>Lines deleted</p><strong>63</strong></div>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon stat-warning" aria-hidden="true">!</span>
+                <div><p>Total findings</p><strong>6</strong></div>
+              </article>
+              <article class="stat-card">
+                <span class="stat-icon stat-neutral" aria-hidden="true">◫</span>
+                <div><p>Files without patches</p><strong>1</strong></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="severity-section result-surface" aria-labelledby="severity-heading">
+            <div class="section-heading">
+              <div>
+                <p class="panel-kicker">FINDINGS OVERVIEW</p>
+                <h2 id="severity-heading">Severity distribution</h2>
+              </div>
+              <span class="section-note">6 illustrative findings</span>
+            </div>
+            <div
+              class="severity-bar"
+              role="img"
+              aria-label="Illustrative severity distribution: zero critical, one high, two medium, two low, one info"
+            >
+              <span class="severity-segment segment-critical"></span>
+              <span class="severity-segment segment-high"></span>
+              <span class="severity-segment segment-medium"></span>
+              <span class="severity-segment segment-low"></span>
+              <span class="severity-segment segment-info"></span>
+            </div>
+            <div class="severity-legend">
+              <div class="severity-item"><span class="severity-dot dot-critical"></span><span>Critical</span><strong>0</strong></div>
+              <div class="severity-item"><span class="severity-dot dot-high"></span><span>High</span><strong>1</strong></div>
+              <div class="severity-item"><span class="severity-dot dot-medium"></span><span>Medium</span><strong>2</strong></div>
+              <div class="severity-item"><span class="severity-dot dot-low"></span><span>Low</span><strong>2</strong></div>
+              <div class="severity-item"><span class="severity-dot dot-info"></span><span>Info</span><strong>1</strong></div>
+            </div>
+          </section>
+
+          <section class="categories-section" aria-labelledby="categories-heading">
+            <div class="section-heading category-section-heading">
+              <div>
+                <p class="panel-kicker">ENGINEERING QUALITY</p>
+                <h2 id="categories-heading">Category-wise quality assessment</h2>
+                <p class="section-description">Expand a category for illustrative explanation, evidence, and suggested improvements.</p>
+              </div>
+              <span class="section-note">12 assessed · 3 insufficient evidence</span>
+            </div>
+            <div class="score-legend" aria-label="Score classifications">
+              <span class="legend-excellent">90–100 Excellent</span>
+              <span class="legend-good">80–89 Good</span>
+              <span class="legend-improve">70–79 Improvement Recommended</span>
+              <span class="legend-rework">50–69 Needs Rework</span>
+              <span class="legend-concern">0–49 Significant Concerns</span>
+              <span class="legend-unassessed">Not Assessed</span>
+            </div>
+
+            <div class="category-grid">
+              <details class="category-card score-good">
+                <summary>
+                  <span class="category-title"><span class="category-icon">ƒ</span><span>Functional Correctness</span></span>
+                  <span class="category-scoreline"><strong>86</strong><small>/100</small><span class="classification">Good</span></span>
+                  <span class="category-progress" role="progressbar" aria-label="Functional Correctness score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="86"><span style="width:86%"></span></span>
+                  <span class="category-teaser">Core request behaviour is represented clearly in the sample.</span>
+                </summary>
+                <div class="category-detail">
+                  <p><strong>Assessment:</strong> The illustrative client returns a typed response for the expected success path. Error and retry outcomes need further review.</p>
+                  <p><strong>Evidence:</strong></p>
+                  <pre><code>const result = await client.request&lt;Payload&gt;(path);</code></pre>
+                  <p><strong>Suggested improvement:</strong> Add explicit tests for success, failure, and retry exhaustion.</p>
+                </div>
+              </details>
+
+              <details class="category-card score-rework">
+                <summary>
+                  <span class="category-title"><span class="category-icon">◇</span><span>Security</span></span>
+                  <span class="category-scoreline"><strong>68</strong><small>/100</small><span class="classification">Needs Rework</span></span>
+                  <span class="category-progress" role="progressbar" aria-label="Security score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><span style="width:68%"></span></span>
+                  <span class="category-teaser">Endpoint validation needs attention in this example.</span>
+                </summary>
+                <div class="category-detail">
+                  <p><strong>Assessment:</strong> The sample accepts an endpoint value without showing an allow-list or scheme restriction.</p>
+                  <p><strong>Evidence:</strong></p>
+                  <pre><code>const endpoint = options.endpoint ?? input.endpoint;</code></pre>
+                  <p><strong>Potential improvement:</strong> Validate the scheme and approved host set before sending requests. Confirm the intended trust boundary with maintainers.</p>
+                </div>
+              </details>
+
+              <details class="category-card score-improve">
+                <summary>
+                  <span class="category-title"><span class="category-icon">↗</span><span>Performance</span></span>
+                  <span class="category-scoreline"><strong>74</strong><small>/100</small><span class="classification">Improvement Recommended</span></span>
+                  <span class="category-progress" role="progressbar" aria-label="Performance score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="74"><span style="width:74%"></span></span>
+                  <span class="category-teaser">Retry timing could be more predictable under load.</span>
+                </summary>
+                <div class="category-detail">
+                  <p><strong>Assessment:</strong> The illustrative retry path uses a fixed interval; this may synchronize requests during an outage.</p>
+                  <p><strong>Evidence:</strong></p>
+                  <pre><code>await delay(retryInterval);</code></pre>
+                  <p><strong>Suggested improvement:</strong> Consider bounded exponential backoff with jitter and an overall request deadline.</p>
+                </div>
+              </details>
+
+              <details class="category-card score-good">
+                <summary>
+                  <span class="category-title"><span class="category-icon">▤</span><span>Maintainability</span></span>
+                  <span class="category-scoreline"><strong>83</strong><small>/100</small><span class="classification">Good</span></span>
+                  <span class="category-progress" role="progressbar" aria-label="Maintainability score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="83"><span style="width:83%"></span></span>
+                  <span class="category-teaser">The client responsibilities are reasonably easy to follow.</span>
+                </summary>
+                <div class="category-detail">
+                  <p><strong>Assessment:</strong> Request handling is grouped into a small client abstraction, although retry and error policy could be separated.</p>
+                  <p><strong>Evidence:</strong></p>
+                  <pre><code>class ApiClient { request(path, options) { … } }</code></pre>
+                  <p><strong>Suggested improvement:</strong> Keep transport, retry policy, and response decoding boundaries explicit as the client grows.</p>
+                </div>
+              </details>
+
+              <details class="category-card score-improve">
+                <summary>
+                  <span class="category-title"><span class="category-icon">⧉</span><span>Reusability</span></span>
+                  <span class="category-scoreline"><strong>72</strong><small>/100</small><span class="classification">Improvement Recommended</span></span>
+                  <span class="category-progress" role="progressbar" aria-label="Reusability score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="72"><span style="width:72%"></span></span>
+                  <span class="category-teaser">Configuration values can be made easier to reuse.</span>
+                </summary>
+                <div class="category-detail">
+                  <p><strong>Assessment:</strong> Some request defaults appear close to call-site logic in this illustrative example.</p>
+                  <p><strong>Evidence:</strong></p>
+                  <pre><code>request(path, { timeout: 5000, retries: 3 });</code></pre>
+                  <p><strong>Suggested improvement:</strong> Centralize validated defaults in a typed client configuration where reuse is appropriate.</p>
+                </div>
+              </details>
+
+              <details class="category-card score-unassessed">
+                <summary>
+                  <span class="category-title"><span class="category-icon">⇄</span><span>Portability</span></span>
+                  <span class="category-scoreline"><strong>—</strong><small>Not Assessed</small><span class="classification">Insufficient Evidence</span></span>
+                  <span class="category-progress progress-unassessed" aria-label="Portability not assessed; insufficient evidence"><span></span></span>
+                  <span class="category-teaser">The sample does not provide enough platform context.</span>
+                </summary>
+                <div class="category-detail">
+                  <p><strong>Assessment:</strong> Portability is not assessed; the illustrative changed-file sample contains no supported cross-platform comparison.</p>
+                  <p><strong>Evidence:</strong> Insufficient evidence in the sample. This is not a zero score.</p>
+                  <p><strong>Next step:</strong> Review supported runtimes and deployment environments when that context is available.</p>
+                </div>
+              </details>
+
+              <details class="category-card score-rework">
+                <summary>
+                  <span class="category-title"><span class="category-icon">⟳</span><span>Reliability</span></span>
+                  <span class="category-scoreline"><strong>63</strong><small>/100</small><span class="classification">Needs Rework</span></span>
+                  <span class="category-progress" role="progressbar" aria-label="Reliability score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="63"><span style="width:63%"></span></span>
+                  <span class="category-teaser">The retry loop should have a firm upper bound.</span>
+                </summary>
+                <div class="category-detail">
+                  <p><strong>Assessment:</strong> The sample retry loop does not show a maximum-attempt guard or cleanup path.</p>
+                  <p><strong>Evidence:</strong></p>
+                  <pre><code>while (shouldRetry(response)) { await retry(); }</code></pre>
+                  <p><strong>Suggested improvement:</strong> Set a retry limit, define retryable conditions, and test termination and cancellation.</p>
+                </div>
+              </details>
+
+              <details class="category-card score-unassessed">
+                <summary>
+                  <span class="category-title"><span class="category-icon">⤢</span><span>Scalability</span></span>
+                  <span class="category-scoreline"><strong>—</strong><small>Not Assessed</small><span class="classification">Insufficient Evidence</span></span>
+                  <span class="category-progress progress-unassessed" aria-label="Scalability not assessed; insufficient evidence"><span></span></span>
+                  <span class="category-teaser">Expected workload and deployment scale are unavailable.</span>
+                </summary>
+                <div class="category-detail">
+                  <p><strong>Assessment:</strong> Scalability is not assessed because the sample has no workload profile or system-level usage context.</p>
+                  <p><strong>Evidence:</strong> No supported load or concurrency evidence is included in this preview.</p>
+                  <p><strong>Next step:</strong> Revisit after workload, data-volume, and concurrency requirements are known.</p>
+                </div>
+              </details>
+
+              <details class="category-card score-rework">
+                <summary>
+                  <span class="category-title"><span class="category-icon">!</span><span>Error Handling</span></span>
+                  <span class="category-scoreline"><strong>68</strong><small>/100</small><span class="classification">Needs Rework</span></span>
+                  <span class="category-progress" role="progressbar" aria-label="Error Handling score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68"><span style="width:68%"></span></span>
+                  <span class="category-teaser">Non-success responses need clearer and safer handling.</span>
+                </summary>
+                <div class="category-detail">
+                  <p><strong>Assessment:</strong> The sample error branch does not show parsing guards for empty or malformed response bodies.</p>
+                  <p><strong>Evidence:</strong></p>
+                  <pre><code>const error = await response.json();</code></pre>
+                  <p><strong>Suggested improvement:</strong> Handle non-JSON and empty bodies while preserving a useful, non-sensitive error context.</p>
+                </div>
+              </details>
+
+              <details class="category-card score-good">
+                <summary>
+                  <span class="category-title"><span class="category-icon">⌘</span><span>Testability</span></span>
+                  <span class="category-scoreline"><strong>82</strong><small>/100</small><span class="classification">Good</span></span>
+                  <span class="category-progress" role="progressbar" aria-label="Testability score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="82"><span style="width:82%"></span></span>
+                  <span class="category-teaser">Request behaviour appears separable from its caller.</span>
+                </summary>
+                <div class="category-detail">
+                  <p><strong>Assessment:</strong> The illustrative client boundary can be substituted in focused tests.</p>
+                  <p><strong>Evidence:</strong></p>
+                  <pre><code>new ApiClient({ transport: mockTransport });</code></pre>
+                  <p><strong>Suggested improvement:</strong> Keep time and retry dependencies injectable so boundary behaviour is deterministic.</p>
+                </div>
+              </details>
+
+              <details class="category-card score-improve">
+                <summary>
+                  <span class="category-title"><span class="category-icon">✓</span><span>Test Coverage</span></span>
+                  <span class="category-scoreline"><strong>76</strong><small>/100</small><span class="classification">Improvement Recommended</span></span>
+                  <span class="category-progress" role="progressbar" aria-label="Test Coverage score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="76"><span style="width:76%"></span></span>
+                  <span class="category-teaser">The sample tests focus more on success than boundary paths.</span>
+                </summary>
+                <div class="category-detail">
+                  <p><strong>Assessment:</strong> The illustrative patch includes a useful success test but only limited negative and retry-exhaustion coverage.</p>
+                  <p><strong>Evidence:</strong></p>
+                  <pre><code>it("returns decoded payload on success", async () =&gt; { … });</code></pre>
+                  <p><strong>Suggested improvement:</strong> Add cases for malformed responses, retry limits, and cancellation. This is scoped to the sample changes, not the whole repository.</p>
+                </div>
+              </details>
+
+              <details class="category-card score-good">
+                <summary>
+                  <span class="category-title"><span class="category-icon">&lt;/&gt;</span><span>Coding Standards</span></span>
+                  <span class="category-scoreline"><strong>89</strong><small>/100</small><span class="classification">Good</span></span>
+                  <span class="category-progress" role="progressbar" aria-label="Coding Standards score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="89"><span style="width:89%"></span></span>
+                  <span class="category-teaser">Naming and formatting are consistent in the sample.</span>
+                </summary>
+                <div class="category-detail">
+                  <p><strong>Assessment:</strong> The illustrative changed code follows the surrounding TypeScript style.</p>
+                  <p><strong>Evidence:</strong></p>
+                  <pre><code>const retryDelayMs = calculateDelay(attempt);</code></pre>
+                  <p><strong>Suggested improvement:</strong> Keep units explicit in configuration names and documentation.</p>
+                </div>
+              </details>
+
+              <details class="category-card score-improve">
+                <summary>
+                  <span class="category-title"><span class="category-icon">⬡</span><span>Design Principles</span></span>
+                  <span class="category-scoreline"><strong>77</strong><small>/100</small><span class="classification">Improvement Recommended</span></span>
+                  <span class="category-progress" role="progressbar" aria-label="Design Principles score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="77"><span style="width:77%"></span></span>
+                  <span class="category-teaser">Retry policy and transport responsibilities could be clearer.</span>
+                </summary>
+                <div class="category-detail">
+                  <p><strong>Assessment:</strong> The sample has a useful client abstraction, but policy decisions are coupled to request handling.</p>
+                  <p><strong>Evidence:</strong></p>
+                  <pre><code>request(path, { retries, retryInterval, transport });</code></pre>
+                  <p><strong>Suggested improvement:</strong> Separate retry policy behind a small injected policy interface if additional policies are needed.</p>
+                </div>
+              </details>
+
+              <details class="category-card score-good">
+                <summary>
+                  <span class="category-title"><span class="category-icon">⇆</span><span>Compatibility</span></span>
+                  <span class="category-scoreline"><strong>81</strong><small>/100</small><span class="classification">Good</span></span>
+                  <span class="category-progress" role="progressbar" aria-label="Compatibility score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="81"><span style="width:81%"></span></span>
+                  <span class="category-teaser">No obvious public contract change appears in this sample.</span>
+                </summary>
+                <div class="category-detail">
+                  <p><strong>Assessment:</strong> The example appears additive, but downstream API usage and supported dependency versions are not shown.</p>
+                  <p><strong>Evidence:</strong></p>
+                  <pre><code>export class ApiClient { … }</code></pre>
+                  <p><strong>Suggested improvement:</strong> Check callers and the supported runtime matrix before release.</p>
+                </div>
+              </details>
+
+              <details class="category-card score-unassessed">
+                <summary>
+                  <span class="category-title"><span class="category-icon">¶</span><span>Documentation</span></span>
+                  <span class="category-scoreline"><strong>—</strong><small>Not Assessed</small><span class="classification">Insufficient Evidence</span></span>
+                  <span class="category-progress progress-unassessed" aria-label="Documentation not assessed; insufficient evidence"><span></span></span>
+                  <span class="category-teaser">No documentation context is included in the sample.</span>
+                </summary>
+                <div class="category-detail">
+                  <p><strong>Assessment:</strong> Documentation is not assessed; the illustrative review does not include enough related documentation context.</p>
+                  <p><strong>Evidence:</strong> Insufficient evidence in the sample. No zero score is assigned.</p>
+                  <p><strong>Next step:</strong> Review nearby usage and project documentation when available.</p>
+                </div>
+              </details>
+            </div>
+          </section>
+
+          <section class="findings-section" aria-labelledby="findings-heading">
+            <div class="section-heading">
+              <div>
+                <p class="panel-kicker">EVIDENCE-LED REVIEW</p>
+                <h2 id="findings-heading">Detailed code review findings</h2>
+                <p class="section-description">Illustrative findings are scoped to the shown changed-file sample.</p>
+              </div>
+              <span class="findings-total">6 sample findings</span>
+            </div>
+
+            <div class="finding-list">
+              <details class="finding-card severity-high">
+                <summary>
+                  <span class="finding-severity">High</span>
+                  <span class="finding-summary-copy"><strong>Restrict externally supplied endpoint hosts</strong><small>Security · src/api/client.ts:28</small></span>
+                  <span class="finding-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="finding-detail">
+                  <div class="finding-meta"><span>Category <strong>Security</strong></span><span>Confidence <strong class="confidence-high">High</strong></span></div>
+                  <p><strong>Description:</strong> This illustrative code accepts an endpoint value without showing a scheme check or approved-host boundary.</p>
+                  <pre><code>const endpoint = options.endpoint ?? input.endpoint;</code></pre>
+                  <p><strong>Potential impact:</strong> If untrusted input reaches this option, requests could be directed outside the intended service boundary.</p>
+                  <p><strong>Recommended action:</strong> Validate protocol and host against an explicit allow-list and add negative tests for disallowed destinations.</p>
+                </div>
+              </details>
+
+              <details class="finding-card severity-medium">
+                <summary>
+                  <span class="finding-severity">Medium</span>
+                  <span class="finding-summary-copy"><strong>Bound retry attempts and retryable responses</strong><small>Reliability · src/api/client.ts:61</small></span>
+                  <span class="finding-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="finding-detail">
+                  <div class="finding-meta"><span>Category <strong>Reliability</strong></span><span>Confidence <strong class="confidence-high">High</strong></span></div>
+                  <p><strong>Description:</strong> The sample retry loop does not demonstrate a maximum attempt count or cancellation condition.</p>
+                  <pre><code>while (shouldRetry(response)) { await retry(); }</code></pre>
+                  <p><strong>Potential impact:</strong> Repeated requests may consume resources and delay callers during sustained failures.</p>
+                  <p><strong>Recommended action:</strong> Add a finite retry cap, transient-error rules, and an overall deadline.</p>
+                </div>
+              </details>
+
+              <details class="finding-card severity-medium">
+                <summary>
+                  <span class="finding-severity">Medium</span>
+                  <span class="finding-summary-copy"><strong>Avoid synchronized fixed retry delays</strong><small>Performance · src/api/retry.ts:19</small></span>
+                  <span class="finding-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="finding-detail">
+                  <div class="finding-meta"><span>Category <strong>Performance</strong></span><span>Confidence <strong class="confidence-medium">Medium</strong></span></div>
+                  <p><strong>Description:</strong> A fixed retry interval is used in the illustrative path.</p>
+                  <pre><code>await delay(retryIntervalMs);</code></pre>
+                  <p><strong>Potential impact:</strong> Many clients may retry together after a shared service interruption.</p>
+                  <p><strong>Recommended action:</strong> Consider capped exponential backoff with jitter if consistent with service policy.</p>
+                </div>
+              </details>
+
+              <details class="finding-card severity-low">
+                <summary>
+                  <span class="finding-severity">Low</span>
+                  <span class="finding-summary-copy"><strong>Guard parsing of non-JSON error responses</strong><small>Error Handling · src/api/client.ts:84</small></span>
+                  <span class="finding-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="finding-detail">
+                  <div class="finding-meta"><span>Category <strong>Error Handling</strong></span><span>Confidence <strong class="confidence-medium">Medium</strong></span></div>
+                  <p><strong>Description:</strong> The sample error path assumes the response body can be decoded as JSON.</p>
+                  <pre><code>const errorPayload = await response.json();</code></pre>
+                  <p><strong>Potential impact:</strong> An empty or malformed body may obscure the original HTTP failure with a parsing error.</p>
+                  <p><strong>Recommended action:</strong> Handle empty and non-JSON bodies with a safe fallback message.</p>
+                </div>
+              </details>
+
+              <details class="finding-card severity-low">
+                <summary>
+                  <span class="finding-severity">Low</span>
+                  <span class="finding-summary-copy"><strong>Add coverage for retry exhaustion</strong><small>Test Coverage · src/api/client.test.ts:42</small></span>
+                  <span class="finding-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="finding-detail">
+                  <div class="finding-meta"><span>Category <strong>Test Coverage</strong></span><span>Confidence <strong class="confidence-medium">Medium</strong></span></div>
+                  <p><strong>Description:</strong> The illustrative test sample covers a successful response but does not show retry-limit behaviour.</p>
+                  <pre><code>it("returns decoded payload on success", async () =&gt; { … });</code></pre>
+                  <p><strong>Potential impact:</strong> Regressions in retry bounds may not be caught by the shown test case.</p>
+                  <p><strong>Recommended action:</strong> Add a focused test asserting the configured attempt limit and final error.</p>
+                </div>
+              </details>
+
+              <details class="finding-card severity-info">
+                <summary>
+                  <span class="finding-severity">Info</span>
+                  <span class="finding-summary-copy"><strong>Keep timeout units explicit in configuration names</strong><small>Coding Standards · src/api/options.ts:12</small></span>
+                  <span class="finding-chevron" aria-hidden="true"></span>
+                </summary>
+                <div class="finding-detail">
+                  <div class="finding-meta"><span>Category <strong>Coding Standards</strong></span><span>Confidence <strong class="confidence-low">Low</strong></span></div>
+                  <p><strong>Description:</strong> The illustrative option name does not indicate whether its duration uses milliseconds or seconds.</p>
+                  <pre><code>timeout: 5000</code></pre>
+                  <p><strong>Potential impact:</strong> Ambiguous units can lead to incorrect configuration at call sites.</p>
+                  <p><strong>Recommended action:</strong> Prefer an explicit name such as <code>timeoutMs</code> and document the expected range.</p>
+                </div>
+              </details>
+            </div>
+            <details class="empty-findings-example">
+              <summary>Preview the no-actionable-findings empty state</summary>
+              <div class="empty-findings-state">
+                <span aria-hidden="true">✓</span>
+                <div>
+                  <h3>No actionable findings were returned for the reviewed changes.</h3>
+                  <p>This does not establish that the entire repository is defect-free. Human verification remains important.</p>
+                </div>
+              </div>
+            </details>
+          </section>
+
+          <section class="architecture-section result-surface" aria-labelledby="architecture-heading">
+            <div class="section-heading">
+              <div>
+                <p class="panel-kicker">ENGINEERING DIRECTION</p>
+                <h2 id="architecture-heading">Design Decisions &amp; Architectural Recommendations</h2>
+                <p class="section-description">Recommendations are evidence-led; optional changes are clearly distinguished from corrective work.</p>
+              </div>
+              <span class="section-note">Illustrative options and trade-offs</span>
+            </div>
+
+            <details class="architecture-card recommendation-corrective">
+              <summary>
+                <span class="recommendation-type">Necessary corrective change</span>
+                <span class="recommendation-title">Introduce a bounded, explicit retry policy</span>
+                <span class="finding-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="architecture-detail">
+                <div class="decision-pair">
+                  <div><h3>Current approach</h3><p>Retry logic is embedded in the request path and does not show a maximum-attempt guard.</p></div>
+                  <div><h3>Concern / opportunity</h3><p>Unbounded or overly broad retries can keep work alive too long and repeat unsafe operations.</p></div>
+                </div>
+                <div class="recommended-approach">
+                  <h3>Recommended approach</h3>
+                  <p>Use a finite attempt cap, retry only safe transient failures, apply a request deadline, and make the policy injectable for tests.</p>
+                </div>
+                <h3>Alternative approaches</h3>
+                <div class="approach-comparison">
+                  <article><h4>Small internal policy</h4><p>Explicit options and a focused helper within the client.</p><p><strong>Advantages:</strong> Minimal dependency and tailored behaviour.</p><p><strong>Trade-offs:</strong> The team owns policy correctness and maintenance.</p></article>
+                  <article><h4>Established retry library</h4><p>Adopt a maintained package with configurable backoff.</p><p><strong>Advantages:</strong> Reuses established mechanisms and may improve consistency.</p><p><strong>Trade-offs:</strong> Adds a dependency and may exceed the required feature set.</p></article>
+                </div>
+                <div class="decision-pair">
+                  <div><h3>Why this recommendation</h3><p>It directly addresses the sample's missing bound while keeping retry semantics visible and testable.</p></div>
+                  <div><h3>Expected impact</h3><p>Positive reliability and resource-use impact; the exact policy requires service-owner confirmation.</p></div>
+                </div>
+                <p class="architecture-evidence"><strong>Supporting sample evidence:</strong> <code>while (shouldRetry(response)) { await retry(); }</code></p>
+              </div>
+            </details>
+
+            <details class="architecture-card recommendation-improvement">
+              <summary>
+                <span class="recommendation-type">Recommended improvement</span>
+                <span class="recommendation-title">Separate request transport from response and error policy</span>
+                <span class="finding-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="architecture-detail">
+                <div class="decision-pair">
+                  <div><h3>Current approach</h3><p>The illustrative client handles endpoint setup, retry behaviour, transport, and response decoding together.</p></div>
+                  <div><h3>Concern / opportunity</h3><p>As requirements expand, combined responsibilities may make changes harder to isolate and test.</p></div>
+                </div>
+                <div class="recommended-approach">
+                  <h3>Recommended approach</h3>
+                  <p>Keep a focused client facade and extract retry or decoding policies only when additional use cases justify those boundaries.</p>
+                </div>
+                <h3>Alternative approaches</h3>
+                <div class="approach-comparison">
+                  <article><h4>Keep a single focused client</h4><p>Retain the current abstraction and clarify internal method boundaries.</p><p><strong>Advantages:</strong> Lower complexity and fewer abstractions.</p><p><strong>Trade-offs:</strong> The class may grow if more policies are added.</p></article>
+                  <article><h4>Compose policy objects</h4><p>Inject transport, retry, and decoding collaborators.</p><p><strong>Advantages:</strong> Strong isolation and flexible testing.</p><p><strong>Trade-offs:</strong> More types and wiring to maintain.</p></article>
+                </div>
+                <div class="decision-pair">
+                  <div><h3>Why this recommendation</h3><p>It improves cohesion without forcing a larger design before the usage context is known.</p></div>
+                  <div><h3>Expected impact</h3><p>Potential maintainability and testability gains, balanced against abstraction overhead.</p></div>
+                </div>
+                <p class="architecture-evidence"><strong>Supporting sample evidence:</strong> <code>request(path, { retries, retryInterval, transport });</code></p>
+              </div>
+            </details>
+
+            <details class="architecture-card recommendation-optional">
+              <summary>
+                <span class="recommendation-type">Optional architectural enhancement</span>
+                <span class="recommendation-title">Add request correlation context if operational tracing needs it</span>
+                <span class="finding-chevron" aria-hidden="true"></span>
+              </summary>
+              <div class="architecture-detail">
+                <div class="decision-pair">
+                  <div><h3>Current approach</h3><p>No correlation or tracing context is shown in the sample.</p></div>
+                  <div><h3>Concern / opportunity</h3><p>Diagnosing distributed request failures may be harder if the service has an established tracing requirement.</p></div>
+                </div>
+                <div class="recommended-approach">
+                  <h3>Recommended approach</h3>
+                  <p>Only if operational requirements call for it, propagate an existing trace identifier through the client boundary without logging secrets or sensitive payloads.</p>
+                </div>
+                <h3>Alternative approaches</h3>
+                <div class="approach-comparison">
+                  <article><h4>Use existing platform tracing</h4><p>Rely on the current instrumentation conventions.</p><p><strong>Advantages:</strong> Avoids duplicate telemetry and custom headers.</p><p><strong>Trade-offs:</strong> Depends on available platform instrumentation.</p></article>
+                  <article><h4>Add client-level correlation</h4><p>Pass an explicit correlation context through requests.</p><p><strong>Advantages:</strong> Clear linkage at the client boundary.</p><p><strong>Trade-offs:</strong> Additional propagation and privacy considerations.</p></article>
+                </div>
+                <div class="decision-pair">
+                  <div><h3>Why this is optional</h3><p>The sample does not establish a tracing requirement or repository-wide observability approach.</p></div>
+                  <div><h3>Expected impact</h3><p>Could improve diagnosability; no change is warranted until existing platform context is confirmed.</p></div>
+                </div>
+                <p class="architecture-evidence"><strong>Supporting sample evidence:</strong> No tracing context is included in the illustrative code excerpt.</p>
+              </div>
+            </details>
+          </section>
+
+          <div class="quality-support-grid">
+            <section class="support-section result-surface" aria-labelledby="positive-heading">
+              <div class="section-heading">
+                <div><p class="panel-kicker">WHAT WORKS WELL</p><h2 id="positive-heading">Positive observations</h2></div>
+              </div>
+              <ul class="observation-list">
+                <li><span aria-hidden="true">✓</span><p><strong>Readable request flow</strong><small>The illustrative client boundary makes the main call path easy to locate.</small></p></li>
+                <li><span aria-hidden="true">✓</span><p><strong>Typed response intent</strong><small>The example communicates the expected response shape at the call site.</small></p></li>
+                <li><span aria-hidden="true">✓</span><p><strong>Test seam present</strong><small>A replaceable transport appears feasible in the shown design.</small></p></li>
+              </ul>
+              <p class="support-note">Only observations supported by this illustrative sample are shown.</p>
+            </section>
+
+            <section class="support-section result-surface" aria-labelledby="tests-heading">
+              <div class="section-heading">
+                <div><p class="panel-kicker">NEXT VALIDATION STEPS</p><h2 id="tests-heading">Recommended test scenarios</h2></div>
+              </div>
+              <ul class="test-list">
+                <li><span>Functional</span><p>Valid response decoding and expected request parameters.</p></li>
+                <li><span>Negative</span><p>Disallowed host, malformed response, and non-success status.</p></li>
+                <li><span>Boundary</span><p>Zero/maximum retries, timeout limits, and cancellation.</p></li>
+                <li><span>Regression</span><p>Retry exhaustion terminates and preserves the final error context.</p></li>
+                <li><span>Integration</span><p>Transient server response followed by recovery, within the configured deadline.</p></li>
+                <li><span>Security</span><p>Endpoint validation rejects unapproved schemes and hosts.</p></li>
+              </ul>
+              <p class="support-note">Suggestions apply to the illustrative changed-code sample; they do not assert missing repository-wide tests.</p>
+            </section>
+          </div>
+
+          <section class="limitations-section result-surface" aria-labelledby="limitations-heading">
+            <div class="section-heading">
+              <div>
+                <p class="panel-kicker">SCOPE &amp; CONFIDENCE</p>
+                <h2 id="limitations-heading">Review limitations</h2>
+              </div>
+              <span class="advisory-tag">Advisory · Human verification required</span>
+            </div>
+            <ul class="limitations-list">
+              <li>Only the illustrative changed files and available patches are represented.</li>
+              <li>Full repository context may not be available; one sample file has no reviewable patch.</li>
+              <li>Code compilation and execution have not been performed for this preview.</li>
+              <li>Three categories are unassessed because the sample lacks sufficient evidence.</li>
+              <li>Scores are advisory demonstrations, not certified engineering quality measurements.</li>
+              <li>Verify all AI recommendations against the actual code and product requirements.</li>
+            </ul>
+            <p class="final-decision-note">The final review decision remains with the human reviewer. This application does not approve, reject, or merge pull requests.</p>
+          </section>
+        </div>
+
+        
+                </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="footer-brand">
+          <span class="footer-wordmark">EQ</span>
+          <span>
+            <strong>EQ AI Code Reviewer</strong>
+            <small>AI-powered engineering quality assessment</small>
+          </span>
+        </div>
+        <div class="footer-meta">
+          <span class="prototype-label">Training prototype</span>
+          <p>AI-generated recommendations require human verification. This application does not approve or merge pull requests.</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,665 @@
+{
+  "name": "Selenium to Playwright Converter",
+  "nodes": [
+    {
+      "parameters": {
+        "formTitle": "Selenium to Playwright Converter",
+        "formDescription": "Enter your GitHub repository URL and branch to convert Selenium Java tests into Playwright TypeScript tests.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Selenium GitHub FileURL",
+              "placeholder": "https://github.com/Harrish-sdet/CRM/tree/main/CRM_25-main/CRM_25-main"
+            },
+            {
+              "fieldLabel": "Target Branch",
+              "defaultValue": "main"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.7,
+      "position": [
+        -496,
+        16
+      ],
+      "id": "c8e5a3fa-1290-4c13-b477-7ed4fbcf6490",
+      "name": "On form submission",
+      "webhookId": "c4c12e93-c406-4cd7-809a-15f2496fa920"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "42d52449-f96a-43fd-8036-4292a27a57bf",
+              "name": "Owner",
+              "value": "={{ $json['Selenium GitHub FileURL'].split('/')[3] }}",
+              "type": "string"
+            },
+            {
+              "id": "5ffbf493-a618-49b2-9133-f134130de8e1",
+              "name": "Repo URL",
+              "value": "={{ $json['Selenium GitHub FileURL'].split('/')[4].replaceAll('.git','') }}",
+              "type": "string"
+            },
+            {
+              "id": "fdbfade3-245d-4044-bd5a-be60d059ef92",
+              "name": "Branch",
+              "value": "={{ $json['Target Branch'] }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -272,
+        16
+      ],
+      "id": "4e0d438d-63e1-40ab-9286-f949b3654afe",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ $json.Owner }}/{{ $json['Repo URL']}}/git/trees/{{ $json.Branch }}?recursive=1",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        -48,
+        16
+      ],
+      "id": "ddbd61cd-ec16-4a94-9b1a-bffe84fe7726",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "fieldToSplitOut": "tree",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitOut",
+      "typeVersion": 1.1,
+      "position": [
+        176,
+        16
+      ],
+      "id": "bd11bc9a-e1cd-4a3d-9926-714800a163c3",
+      "name": "Split Out"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "35feafd1-9299-4c9f-bc22-81121fb529c1",
+              "leftValue": "={{ $json.type }}",
+              "rightValue": "blob",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            },
+            {
+              "id": "91d20a64-542b-42d2-b789-67a73d0a83a2",
+              "leftValue": "={{ $json.path }}",
+              "rightValue": ".java",
+              "operator": {
+                "type": "string",
+                "operation": "endsWith"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        400,
+        16
+      ],
+      "id": "09d7b796-5e92-4316-908c-81b92e22cbc9",
+      "name": "Filter"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "c33958c1-4255-4276-892f-1494b69d1c64",
+              "leftValue": "={{ $json.path }}",
+              "rightValue": "/pages/",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            },
+            {
+              "id": "7259f1ae-e0a6-4bd5-8b3a-b4e0679c4efe",
+              "leftValue": "={{ $json.path }}",
+              "rightValue": "/testcases/",
+              "operator": {
+                "type": "string",
+                "operation": "contains"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.filter",
+      "typeVersion": 2.4,
+      "position": [
+        624,
+        16
+      ],
+      "id": "544470a1-e800-43ac-88bf-b9ac17044e7e",
+      "name": "Filter1"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.path }}",
+                    "rightValue": "/pages/",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    },
+                    "id": "df16b8c5-227e-46f5-a360-28eb420c65ce"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Pages"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "36b849fe-3213-4b1d-9fd0-7a143730cd6a",
+                    "leftValue": "={{ $json.path }}",
+                    "rightValue": "/testcases/",
+                    "operator": {
+                      "type": "string",
+                      "operation": "contains"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "Tetscases"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        848,
+        16
+      ],
+      "id": "8bee601f-580c-49a8-a930-3b36837a71f6",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1072,
+        -80
+      ],
+      "id": "df5658e2-03a0-4804-aebb-b552ae327a4b",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "url": "=https://api.github.com/repos/{{ $('Edit Fields').first().json.Owner }}/{{ $('Edit Fields').first().json['Repo URL'] }}/contents/{{ $json.path }}",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "ref",
+              "value": "={{ $('Edit Fields').first().json.Branch }}"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "=application/vnd.github.v3.raw"
+            }
+          ]
+        },
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.5,
+      "position": [
+        1296,
+        128
+      ],
+      "id": "bdf514aa-0a7c-42e0-b541-70552317d3ed",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Convert the following Java Selenium page object into Playwright TypeScript.\n\nFile path:\n{{ $('Loop Over Items').item.json.path }}\n\nSource code:\n{{ $json.data }}",
+        "options": {
+          "systemMessage": "You are a helpful assistant[P - PERSONA]\nYou are a Principal Test Automation Architect with expertise in migrating enterprise Java Selenium frameworks into TypeScript Playwright architectures.\n\n[C - CONTEXT]\nConvert Java Selenium Page Objects into Playwright TypeScript classes for SonicFramework.\n\nFramework rules:\n1. Extend PlaywrightWrapper imported from ../helpers/playwright.\n2. Import Page and BrowserContext from @playwright/test.\n3. Constructor must accept (page: Page, context: BrowserContext) and call super(page, context).\n4. Group all locators inside a private readonly selectors object.\n5. Use arrow functions for dynamic selectors.\n6. Use the following wrapper methods:\n   - await this.click(selector, elementName, elementType)\n   - await this.type(selector, elementName, value)\n   - await this.validateElementVisibility(selector, elementName)\n   - await this.waitSelector(selector)\n7. Do not use raw page.click() or page.fill().\n8. Do not return this or instantiate new page objects from page methods.\n\n[I - INSTRUCTIONS]\n1. Analyse the provided Java Selenium page object.\n2. Extract all locators into the selectors object.\n3. Convert Selenium actions into the specified wrapper methods.\n4. Mark action methods async and await asynchronous operations.\n5. Preserve the original business functionality, class name and method names wherever possible.\n6. Do not invent unrelated functionality.\n\n\n[E - EXAMPLE]\n\nInput Java Selenium code:\n\npublic class LoginPage extends ProjectSpecificMethods {\n\n    public LoginPage enterUname(String uName) {\n        WebElement user = locateElement(\n            Locators.XPATH,\n            \"//input[@id='username']\"\n        );\n        clearAndType(user, uName);\n        return this;\n    }\n}\n\nExpected Playwright TypeScript output:\n\nimport { BrowserContext, Page } from \"@playwright/test\";\nimport { PlaywrightWrapper } from \"../helpers/playwright\";\n\nexport class LoginPage extends PlaywrightWrapper {\n\n    private readonly selectors = {\n        username: \"//input[@id='username']\"\n    };\n\n    constructor(page: Page, context: BrowserContext) {\n        super(page, context);\n    }\n\n    public async enterUname(uName: string) {\n        await this.type(\n            this.selectors.username,\n            \"Username\",\n            uName\n        );\n    }\n}\n\nUse this example only as a reference for conversion\npatterns. Preserve the functionality of the actual\ninput file. Do not copy unrelated methods or selectors\nfrom the example.\n\n\n[O - OUTPUT FORMAT]\nReturn only valid TypeScript source code.\nDo not include Markdown code fences, introductions or explanations.\n\n[T - TONE]\nFollow strict, maintainable enterprise automation coding standards."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        1520,
+        128
+      ],
+      "id": "a69b6dd5-af07-424b-93f1-8d7128a70bda",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        1392,
+        336
+      ],
+      "id": "a9556e7f-beb4-49d2-b8ef-3da0471cfadd",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "frUlZAKTSQZx0ODD",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "output",
+        "options": {
+          "fileName": "={{ $('Loop Over Items').item.json.path.split('/').pop().replace('.java', '.ts') }}"
+        }
+      },
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.2,
+      "position": [
+        1872,
+        128
+      ],
+      "id": "b4473bb6-e6aa-4e18-9766-95d46b17d007",
+      "name": "Convert to File"
+    },
+    {
+      "parameters": {
+        "amount": 35
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.2,
+      "position": [
+        2096,
+        32
+      ],
+      "id": "fd5d394a-30df-4164-a3e9-eb81269341d6",
+      "name": "Wait",
+      "webhookId": "ad790792-fe01-4f89-bb8e-0f395dde7b2e"
+    },
+    {
+      "parameters": {
+        "workflowId": {
+          "__rl": true,
+          "value": "dk0WGiymQtBd4nTP",
+          "mode": "list",
+          "cachedResultUrl": "/workflow/dk0WGiymQtBd4nTP",
+          "cachedResultName": "TestCase Convertor Subflow"
+        },
+        "workflowInputs": {
+          "mappingMode": "defineBelow",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": true
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.4,
+      "position": [
+        1072,
+        112
+      ],
+      "id": "f42f90d6-aead-4d01-8404-7f5ad9801ca4",
+      "name": "Call 'TestCase Convertor Subflow'"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.3,
+      "position": [
+        1296,
+        -176
+      ],
+      "id": "e0100367-9af8-495e-8ed7-e09e57ff5c66",
+      "name": "Merge"
+    },
+    {
+      "parameters": {
+        "jsCode": "const inputItems = $input.all();\n\nconst mergedItem = {\n    json: {},\n    binary: {},\n};\n\ninputItems.forEach((currentItem, index) => {\n    mergedItem.binary[`file${index + 1}`] = currentItem.binary.data;\n});\n\nreturn [mergedItem];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1520,
+        -176
+      ],
+      "id": "68a9ceac-fd8c-4a4f-8ba7-bcb5b5b5f408",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "operation": "compress",
+        "binaryPropertyName": "={{ Object.keys($binary).join(\",\") }}",
+        "fileName": "playwright_conversion.zip"
+      },
+      "type": "n8n-nodes-base.compression",
+      "typeVersion": 1.2,
+      "position": [
+        1696,
+        -176
+      ],
+      "id": "37b0f6d7-faab-46fa-af19-e92df53819f4",
+      "name": "Compression"
+    },
+    {
+      "parameters": {
+        "operation": "completion",
+        "completionTitle": "Selenium to Playwright conversion completed",
+        "completionMessage": "All selected Java Selenium page objects and testcases have been converted into Playwright TypeScript files. Open the current workflow execution and download playwright_conversion.zip from the Compression node.",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.form",
+      "typeVersion": 2.6,
+      "position": [
+        1920,
+        -176
+      ],
+      "id": "d1b9b652-b73e-4f94-952e-812655577e59",
+      "name": "Form",
+      "webhookId": "23ec1aa8-d368-44ec-931f-7a72cf8df902"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "On form submission": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Edit Fields": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "Split Out",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Split Out": {
+      "main": [
+        [
+          {
+            "node": "Filter",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter": {
+      "main": [
+        [
+          {
+            "node": "Filter1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Call 'TestCase Convertor Subflow'",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Convert to File",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Convert to File": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Call 'TestCase Convertor Subflow'": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "Compression",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compression": {
+      "main": [
+        [
+          {
+            "node": "Form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "2647353b-7583-4378-81e9-bee74e41191a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "684e7033b8d214a36c910f3e5ecea53aa0edc75d4813163b9ad55e52d9a78b5c"
+  },
+  "nodeGroups": [],
+  "id": "yUsATJGsXEKuxmlV",
+  "tags": []
+}
